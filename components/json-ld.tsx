@@ -1,37 +1,42 @@
-'use client';
-
-import React from 'react';
+import { profile } from '@/content/profile';
+import { site } from '@/lib/site';
 
 export default function PersonSchema() {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.fullName,
+    url: site.url,
+    jobTitle: profile.role,
+    worksFor: { '@type': 'Organization', name: 'NeoSapien' },
+    email: `mailto:${profile.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bengaluru',
+      addressCountry: 'IN',
+    },
+    alumniOf: {
+      '@type': 'CollegeOrUniversity',
+      name: profile.education.school,
+    },
+    sameAs: [profile.links.linkedin, profile.links.github, profile.links.devto],
+    knowsAbout: [
+      'Kubernetes',
+      'Go',
+      'Python',
+      'Terraform',
+      'Istio',
+      'Backend engineering',
+      'DevOps',
+      'Observability',
+      'Open source',
+    ],
+  };
+
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'Person',
-          name: 'Naman Raj',
-          url: 'https://namanraj.tech',
-          image: 'https://namanraj.tech/portfolio_img.jpg',
-          jobTitle: 'Full Stack Developer',
-          worksFor: {
-            '@type': 'Organization',
-            name: 'Freelance',
-          },
-          sameAs: [
-            'https://www.linkedin.com/in/namanraj24/',
-            'https://github.com/Denyme24',
-            'https://dev.to/denyme24',
-          ],
-          knowsAbout: [
-            'JavaScript',
-            'React',
-            'Next.js',
-            'Go',
-            'Web Development',
-          ],
-        }),
-      }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
     />
   );
 }

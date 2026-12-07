@@ -30,3 +30,8 @@ public
 # Generated files
 next-env.d.ts
 
+
+# Test and audit output
+test-results
+playwright-report
+.lighthouseci

@@ -1,84 +1,83 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import dotenv from 'dotenv';
-dotenv.config();
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const text = (value: FormDataEntryValue | null) =>
+  typeof value === 'string' ? value.trim() : '';
 
 export async function POST(req: NextRequest) {
+  let formData: FormData;
   try {
-    const formData = await req.formData();
+    formData = await req.formData();
+  } catch {
+    return NextResponse.json({ message: 'Invalid request.' }, { status: 400 });
+  }
 
-    const firstName = formData.get('firstName') || '';
-    const lastName = formData.get('lastName') || '';
-    const email = formData.get('email') || '';
-    const message = formData.get('message') || '';
+  // Honeypot field: real visitors never see it, so a value means a bot.
+  // Report success so the bot has nothing to retry against.
+  if (text(formData.get('company'))) {
+    return NextResponse.json({ message: 'Your message has been sent.' });
+  }
 
-    if (!firstName || !lastName || !email || !message) {
-      console.error('Request body is missing required fields.');
-      return NextResponse.json(
-        { message: 'All fields are required.' },
-        { status: 400 },
-      );
-    }
+  const name = text(formData.get('name'));
+  const email = text(formData.get('email'));
+  const message = text(formData.get('message'));
 
-    console.log('Form data received:', { firstName, lastName, email, message });
+  if (!name || !email || !message) {
+    return NextResponse.json(
+      { message: 'Name, email and message are all required.' },
+      { status: 400 },
+    );
+  }
+  if (!EMAIL_PATTERN.test(email) || email.length > 200) {
+    return NextResponse.json(
+      { message: 'That email address does not look right.' },
+      { status: 400 },
+    );
+  }
+  if (name.length > 120 || message.length < 10 || message.length > 5000) {
+    return NextResponse.json(
+      { message: 'Message must be between 10 and 5,000 characters.' },
+      { status: 400 },
+    );
+  }
 
-    // Ensure email is a string
-    const senderEmail = typeof email === 'string' ? email : '';
+  const user = process.env.EMAIL_USER;
+  const pass = process.env.EMAIL_PASS;
+  if (!user || !pass) {
+    console.error('Contact form: EMAIL_USER or EMAIL_PASS is not set.');
+    return NextResponse.json(
+      { message: 'The form is not available right now.' },
+      { status: 503 },
+    );
+  }
 
-    if (!senderEmail) {
-      console.error('Invalid email format.');
-      return NextResponse.json(
-        { message: 'Invalid email format.' },
-        { status: 400 },
-      );
-    }
-
-    // Set up Nodemailer transporter
+  try {
     const transporter = nodemailer.createTransport({
-      service: 'gmail', // Use your email provider or SMTP service
-      auth: {
-        user: process.env.EMAIL_USER, // Your email address
-        pass: process.env.EMAIL_PASS, // Your email password or app-specific password
-      },
+      service: 'gmail',
+      auth: { user, pass },
     });
 
-    // Email details
-    const mailOptions = {
-      from: senderEmail, // Use the sender's email address
-      to: process.env.EMAIL_USER, // Recipient email address
-      subject: `Contact Form Submission from ${firstName} ${lastName}`,
-      text: `You have received a new message from your contact form:
-            Name: ${firstName} ${lastName}
-            Email: ${email}
-            Message:${message}`,
-    };
+    await transporter.sendMail({
+      // Gmail only sends as the authenticated account; replies go to the visitor.
+      from: `"namanraj.dev contact form" <${user}>`,
+      to: user,
+      replyTo: `"${name.replace(/["\r\n]/g, '')}" <${email}>`,
+      subject: `Portfolio message from ${name.replace(/[\r\n]/g, ' ')}`,
+      text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+    });
 
-    // Send email
-    await transporter.sendMail(mailOptions);
-
-    console.log('Email sent successfully.');
-    return NextResponse.json(
-      { message: 'Your message has been sent successfully.' },
-      { status: 200 },
-    );
+    return NextResponse.json({ message: 'Your message has been sent.' });
   } catch (error) {
-    console.error('Error occurred:', error);
-
-    if (error instanceof Error) {
-      console.error('Error message:', error.message);
-      console.error('Error stack:', error.stack);
-      return NextResponse.json(
-        {
-          message: 'Something went wrong. Please try again.',
-          error: error.message,
-        },
-        { status: 500 },
-      );
-    } else {
-      return NextResponse.json(
-        { message: 'An unknown error occurred.' },
-        { status: 500 },
-      );
-    }
+    // Log the failure reason only, never the visitor's message or address.
+    console.error(
+      'Contact form: sending failed:',
+      error instanceof Error ? error.message : 'unknown error',
+    );
+    return NextResponse.json(
+      { message: 'Sending failed. Please try again.' },
+      { status: 502 },
+    );
   }
 }

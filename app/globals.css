@@ -2,20 +2,370 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Design tokens: a whiteboard at night. Chalk on a dark board, with five
+   marker colours. Values are RGB triplets so Tailwind opacity modifiers work. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: 15 15 18;
+  --surface: 22 22 26;
+  --raised: 31 31 37;
+  --line: 62 61 68;
+  --fg: 238 234 226;
+  --muted: 160 156 150;
+  --sun: 255 211 77;
+  --coral: 255 134 128;
+  --mint: 118 226 178;
+  --sky: 134 184 255;
+  --grape: 198 170 255;
+  --accent: var(--sun);
+  --tone: var(--sun);
+  --ok: var(--mint);
+  --warn: 255 168 92;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+.tone-sun {
+  --tone: var(--sun);
+}
+.tone-coral {
+  --tone: var(--coral);
+}
+.tone-mint {
+  --tone: var(--mint);
+}
+.tone-sky {
+  --tone: var(--sky);
+}
+.tone-grape {
+  --tone: var(--grape);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-hand;
+  }
+
+  ::selection {
+    background: rgb(var(--sun) / 0.35);
+  }
+
+  :focus-visible {
+    outline: 2px dashed rgb(var(--sun));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  /* color: var(--foreground); */
-  /* background: var(--background); */
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  /* Handwritten label: section names, table heads, card kickers. */
+  .label {
+    @apply font-script text-[1.45rem] font-semibold leading-none text-muted;
+  }
+
+  .link {
+    @apply text-accent underline decoration-accent/50 decoration-wavy decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent;
+  }
+
+  /* Border radii that never quite repeat, so small boxes look drawn. */
+  .wobble {
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  }
+  .wobble-2 {
+    border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+  }
+
+  /* A hand-drawn frame straight on the board, with no fill behind it. The
+     plain border only shows when scripts are off; with scripts on, <Sketch>
+     draws the frame instead. */
+  .card {
+    @apply relative;
+    border: 1.5px solid rgb(var(--line));
+    border-radius: 6px 3px 7px 4px;
+  }
+  .js .card {
+    border-color: transparent;
+  }
+
+  .rule-b {
+    @apply relative border-b border-line;
+  }
+  .rule-t {
+    @apply relative border-t border-line;
+  }
+  .js .rule-b,
+  .js .rule-t {
+    border-color: transparent;
+  }
+
+  .chip {
+    @apply wobble inline-flex items-center border border-fg/25 px-2.5 py-0.5 font-hand text-[0.8rem] text-fg/75;
+  }
+
+  /* A card that tilts a touch when you point at it. */
+  .card-hover {
+    @apply transition-transform duration-300 ease-out;
+  }
+  .card-hover:hover,
+  .card-hover:focus-visible {
+    transform: translateY(-3px) rotate(-0.35deg);
+  }
+  .card-hover:nth-child(even):hover,
+  .card-hover:nth-child(even):focus-visible {
+    transform: translateY(-3px) rotate(0.35deg);
+  }
+
+  /* Long-form text in case studies. */
+  .prose-cs p {
+    @apply mt-4 leading-7 text-fg/90;
+  }
+  .prose-cs ul {
+    @apply mt-4 list-none space-y-2;
+  }
+  .prose-cs li {
+    @apply relative pl-6 leading-7 text-fg/90;
+  }
+  .prose-cs li::before {
+    content: '';
+    @apply absolute left-0 top-[0.62rem] h-[7px] w-3;
+    background: no-repeat center / contain
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M.8 3.9C3 2.6 4 4.9 6 3.4 8 2 9.2 4.2 11.2 3' fill='none' stroke='%23FFD34D' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+  .prose-cs code {
+    @apply wobble border border-fg/20 bg-raised px-1.5 py-0.5 font-mono text-[0.85em];
+  }
+  .prose-cs pre {
+    @apply mt-5 overflow-x-auto border border-dashed border-fg/25 bg-surface p-4 font-mono text-[0.8rem] leading-6;
+    border-radius: 5px 9px 4px 8px;
+    tab-size: 2;
+  }
+  .prose-cs pre code {
+    @apply border-0 bg-transparent p-0;
+    border-radius: 0;
+    font-size: inherit;
+  }
+}
+
+/* ---- Hand-drawn lines --------------------------------------------------- */
+
+.sk-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.sk-svg path,
+.sk-static path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-static {
+  overflow: visible;
+}
+
+/* Line boil: three slightly different drawings, shown in turn. */
+.sk-v2,
+.sk-v3 {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Lines draw themselves in when they scroll into view. */
+  .sk-draw .sk-v1 path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  .sk-draw.is-in .sk-v1 path {
+    animation: sk-draw 0.85s cubic-bezier(0.6, 0.1, 0.3, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 0.16s);
+  }
+  .sk-draw.sk-slow.is-in .sk-v1 path {
+    animation-duration: 1.2s;
+    animation-delay: 0.35s;
+  }
+  .sk-draw .sk-v1 path.sk-fill {
+    stroke-dasharray: none;
+  }
+  .sk-draw.is-in .sk-v1 path.sk-fill {
+    animation: sk-fade 0.5s ease forwards;
+  }
+
+  .sk-boil-always.is-in .sk-v,
+  .sk-hover:hover > .sk-boil-hover .sk-v,
+  .sk-hover:focus-visible > .sk-boil-hover .sk-v {
+    animation: sk-boil 0.54s steps(1) infinite;
+  }
+  .sk-boil-always.is-in .sk-v {
+    animation-duration: 0.9s;
+    animation-delay: 1.8s;
+  }
+  .sk-hover:hover > .sk-boil-hover .sk-v2,
+  .sk-hover:focus-visible > .sk-boil-hover .sk-v2 {
+    animation-delay: -0.36s;
+  }
+  .sk-hover:hover > .sk-boil-hover .sk-v3,
+  .sk-hover:focus-visible > .sk-boil-hover .sk-v3 {
+    animation-delay: -0.18s;
+  }
+  .sk-boil-always.is-in .sk-v2 {
+    animation-delay: 2.1s;
+  }
+  .sk-boil-always.is-in .sk-v3 {
+    animation-delay: 2.4s;
+  }
+
+  /* Server-drawn sketches reveal with the scroll where that is supported. */
+  @supports (animation-timeline: view()) {
+    .sk-static.sk-scroll path {
+      stroke-dasharray: 1;
+      animation: sk-draw-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  .wiggle:hover {
+    animation: wiggle 0.5s ease-in-out;
+  }
+}
+
+@keyframes sk-draw {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+@keyframes sk-draw-scroll {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sk-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes sk-boil {
+  0% {
+    visibility: visible;
+  }
+  33.4%,
+  100% {
+    visibility: hidden;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-2deg);
+  }
+  65% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-dot {
+    display: none;
+  }
+}
+
+@media print {
+  :root {
+    --bg: 255 255 255;
+    --surface: 255 255 255;
+    --raised: 245 245 245;
+    --line: 200 200 200;
+    --fg: 0 0 0;
+    --muted: 70 70 70;
+    --sun: 0 69 255;
+    --coral: 0 69 255;
+    --mint: 0 110 60;
+    --sky: 0 69 255;
+    --grape: 0 69 255;
+  }
+  .no-print {
+    display: none !important;
+  }
+  h1,
+  h2,
+  h3,
+  .label {
+    font-family: var(--font-geist-sans), system-ui, sans-serif !important;
+  }
+  .label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .js .rule-b,
+  .js .rule-t,
+  .js .card {
+    border-color: rgb(var(--line));
+  }
+  .sk-svg {
+    display: none;
+  }
 }
