@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Building a Live UI Schema Playground for OpenEverest (LFX Mentorship 2026)",
+    "url": "https://dev.to/denyme24/building-a-live-ui-schema-playground-for-openeverest-lfx-mentorship-2026-58m6",
+    "description": "Hey everyone 👋 I'm Naman. For my LFX Mentorship (Term 2, 2026) I worked on OpenEverest, and the thing...",
+    "publishedAt": "2026-10-22T13:08:12Z",
+    "reactions": 2,
+    "readingMinutes": 11,
+    "tags": ["lfx", "opensource", "react", "security"]
+  },
+  {
+    "title": "Learning Istio the Hard Way: A Real Service Mesh Lab with Canary, mTLS, and Tracing",
+    "url": "https://dev.to/denyme24/learning-istio-the-hard-way-a-real-service-mesh-lab-with-canary-mtls-and-tracing-m82",
+    "description": "Table of Contents     Why I Built a Service Mesh Lab Instead of Just Reading Docs   The...",
+    "publishedAt": "2025-12-04T22:12:16Z",
+    "reactions": 5,
+    "readingMinutes": 6,
+    "tags": ["istio", "kubernetes", "devops", "servicemesh"]
+  },
+  {
+    "title": "Model Context Protocol (MCP): Explained & Built from Scratch",
+    "url": "https://dev.to/denyme24/model-context-protocol-mcp-explained-built-from-scratch-4fpa",
+    "description": "Hi, I’m Naman a full stack developer. In this blog, I’m diving into the Model Context Protocol (MCP):...",
+    "publishedAt": "2025-06-03T05:20:34Z",
+    "reactions": 14,
+    "readingMinutes": 15,
+    "tags": ["mcp", "architecture", "webdev", "backend"]
+  },
+  {
+    "title": "We Came. We Coded. We Cleaned the Planet (and Won)",
+    "url": "https://dev.to/denyme24/we-came-we-coded-we-cleaned-the-planet-and-won-4ich",
+    "description": "⚙️ Set the Scene    It all started with an open problem, a crew too stubborn to quit, and...",
+    "publishedAt": "2025-04-15T13:43:50Z",
+    "reactions": 11,
+    "readingMinutes": 7,
+    "tags": ["hackathon", "devjournal", "machinelearning", "showdev"]
+  },
+  {
+    "title": "DNS Explained: From Basics to Building My Own DNS Server",
+    "url": "https://dev.to/denyme24/dns-explained-from-basics-to-building-my-own-dns-server-25o6",
+    "description": "Hey everyone! 👋 I'm Naman, a full-stack developer passionate about networking and system design....",
+    "publishedAt": "2025-03-29T19:01:39Z",
+    "reactions": 25,
+    "readingMinutes": 9,
+    "tags": ["dns", "go", "networking", "selfhosted"]
+  }
+]

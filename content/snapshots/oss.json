@@ -1,0 +1,349 @@
+{
+  "prs": [
+    {
+      "repo": "openeverest/openeverest",
+      "number": 2465,
+      "title": "ui: add plugin developer playground",
+      "url": "https://github.com/openeverest/openeverest/pull/2465",
+      "mergedAt": "2026-08-21T06:42:15Z",
+      "backport": false
+    },
+    {
+      "repo": "openeverest/openeverest",
+      "number": 2108,
+      "title": "ui: expose proxy configuration in advanced configuration",
+      "url": "https://github.com/openeverest/openeverest/pull/2108",
+      "mergedAt": "2026-06-14T18:17:12Z",
+      "backport": false
+    },
+    {
+      "repo": "openeverest/openeverest.github.io",
+      "number": 84,
+      "title": "add blogpost for mongodb sharding",
+      "url": "https://github.com/openeverest/openeverest.github.io/pull/84",
+      "mergedAt": "2026-05-26T04:25:19Z",
+      "backport": false
+    },
+    {
+      "repo": "cartography-cncf/cartography",
+      "number": 2530,
+      "title": "feat(gcp): migrate HttpError handling in compute and __init__ to canonical classifier",
+      "url": "https://github.com/cartography-cncf/cartography/pull/2530",
+      "mergedAt": "2026-05-14T20:41:23Z",
+      "backport": false
+    },
+    {
+      "repo": "openeverest/openeverest",
+      "number": 2074,
+      "title": "Update `CONTRIBUTING.md`",
+      "url": "https://github.com/openeverest/openeverest/pull/2074",
+      "mergedAt": "2026-05-01T11:15:03Z",
+      "backport": false
+    },
+    {
+      "repo": "cartography-cncf/cartography",
+      "number": 2473,
+      "title": "feat: add support for EC2 IPv6 address extraction and storage",
+      "url": "https://github.com/cartography-cncf/cartography/pull/2473",
+      "mergedAt": "2026-04-25T22:25:27Z",
+      "backport": false
+    },
+    {
+      "repo": "karmada-io/karmada",
+      "number": 7313,
+      "title": "test: add MCS controller event assertions in E2E",
+      "url": "https://github.com/karmada-io/karmada/pull/7313",
+      "mergedAt": "2026-04-20T03:03:10Z",
+      "backport": false
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7951,
+      "title": "add missing continue statement in syncWireGuard",
+      "url": "https://github.com/antrea-io/antrea/pull/7951",
+      "mergedAt": "2026-04-15T01:54:17Z",
+      "backport": false
+    },
+    {
+      "repo": "karmada-io/karmada",
+      "number": 7365,
+      "title": "Fix FieldOverrider YAML/JSON logging and enforce non-empty overriders",
+      "url": "https://github.com/karmada-io/karmada/pull/7365",
+      "mergedAt": "2026-04-08T06:19:36Z",
+      "backport": false
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7935,
+      "title": "fix: implement Clear method for ExpirePriorityQueue and update DeleteAllConnections logic",
+      "url": "https://github.com/antrea-io/antrea/pull/7935",
+      "mergedAt": "2026-04-01T00:18:19Z",
+      "backport": false
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7922,
+      "title": "Automated cherry pick of #7883: fix(flowexporter): clamp negative IPFIX delta counts to 0",
+      "url": "https://github.com/antrea-io/antrea/pull/7922",
+      "mergedAt": "2026-03-30T02:54:23Z",
+      "backport": true
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7921,
+      "title": "Automated cherry pick of #7883: fix(flowexporter): clamp negative IPFIX delta counts to 0",
+      "url": "https://github.com/antrea-io/antrea/pull/7921",
+      "mergedAt": "2026-03-30T02:54:18Z",
+      "backport": true
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7883,
+      "title": "fix(flowexporter): clamp negative IPFIX delta counts to 0 instead of wrapping",
+      "url": "https://github.com/antrea-io/antrea/pull/7883",
+      "mergedAt": "2026-03-27T22:07:27Z",
+      "backport": false
+    },
+    {
+      "repo": "karmada-io/karmada",
+      "number": 7311,
+      "title": "Automated cherry pick of #7275: fix: correct SignerName in cert rotation CSR",
+      "url": "https://github.com/karmada-io/karmada/pull/7311",
+      "mergedAt": "2026-03-21T03:03:28Z",
+      "backport": true
+    },
+    {
+      "repo": "karmada-io/karmada",
+      "number": 7310,
+      "title": "Automated cherry pick of #7275: fix: correct SignerName in cert rotation CSR",
+      "url": "https://github.com/karmada-io/karmada/pull/7310",
+      "mergedAt": "2026-03-21T02:24:28Z",
+      "backport": true
+    },
+    {
+      "repo": "karmada-io/karmada",
+      "number": 7309,
+      "title": "Automated cherry pick of #7275: fix: correct SignerName in cert rotation CSR",
+      "url": "https://github.com/karmada-io/karmada/pull/7309",
+      "mergedAt": "2026-03-21T02:03:18Z",
+      "backport": true
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7851,
+      "title": "Fix tombstone handling in BGP Policy controller delete handlers",
+      "url": "https://github.com/antrea-io/antrea/pull/7851",
+      "mergedAt": "2026-03-18T05:46:14Z",
+      "backport": false
+    },
+    {
+      "repo": "cartography-cncf/cartography",
+      "number": 2502,
+      "title": "feat(gcp): implement `classify_gcp_http_error` utility and update error handling in DNS, GKE, and Vertex AI modules",
+      "url": "https://github.com/cartography-cncf/cartography/pull/2502",
+      "mergedAt": "2026-03-17T01:12:42Z",
+      "backport": false
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7842,
+      "title": "fix premature loop exit in RunPeriodicDeletion method",
+      "url": "https://github.com/antrea-io/antrea/pull/7842",
+      "mergedAt": "2026-03-12T22:53:55Z",
+      "backport": false
+    },
+    {
+      "repo": "cartography-cncf/cartography",
+      "number": 2471,
+      "title": "feat(cli,config): add neo4j liveness check timeout option to prevent connection issues",
+      "url": "https://github.com/cartography-cncf/cartography/pull/2471",
+      "mergedAt": "2026-03-09T17:18:23Z",
+      "backport": false
+    },
+    {
+      "repo": "antrea-io/antrea",
+      "number": 7825,
+      "title": "fix default options for audit logging configuration",
+      "url": "https://github.com/antrea-io/antrea/pull/7825",
+      "mergedAt": "2026-03-06T21:29:23Z",
+      "backport": false
+    },
+    {
+      "repo": "kubeflow/community-distribution",
+      "number": 3326,
+      "title": "documentation: use server-side apply in README",
+      "url": "https://github.com/kubeflow/community-distribution/pull/3326",
+      "mergedAt": "2026-01-15T06:20:09Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13799,
+      "title": "fix: improve numeric field validation and error messages in schedule template form",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13799",
+      "mergedAt": "2025-10-21T05:01:21Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13976,
+      "title": "fix: Update organization selection to use organization name instead of ID",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13976",
+      "mergedAt": "2025-10-10T07:22:36Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13919,
+      "title": "add missing localization keys",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13919",
+      "mergedAt": "2025-10-02T05:37:36Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13720,
+      "title": "fix: add country option to government organization types in localization",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13720",
+      "mergedAt": "2025-09-17T03:46:43Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13109,
+      "title": "Fix: update search parameter to display and Trim whitespace from description fields in RoleForm and TagConfigForm",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13109",
+      "mergedAt": "2025-09-04T22:51:31Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13238,
+      "title": "Fix validation messages in discount forms and update zod schema for better user feedback",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13238",
+      "mergedAt": "2025-09-02T06:41:07Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13511,
+      "title": "fix checkbox misalignment",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13511",
+      "mergedAt": "2025-09-01T05:50:45Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13194,
+      "title": "feat: add confirmation dialogs for favorite removal and bulk removal",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13194",
+      "mergedAt": "2025-08-20T06:21:20Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13119,
+      "title": "fix: Update form submission button states to disable when no changes are made in tag config and patient identifier config forms",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13119",
+      "mergedAt": "2025-08-19T06:58:16Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13177,
+      "title": "Fix: Text Overflows on Mobile View",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13177",
+      "mergedAt": "2025-07-31T10:59:42Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12998,
+      "title": "Fix: login error translation",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12998",
+      "mergedAt": "2025-07-30T01:28:34Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13081,
+      "title": "Track form changes and disable submit button when no changes are made",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13081",
+      "mergedAt": "2025-07-25T07:28:46Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13050,
+      "title": "fix: make Add Patient Identifier Config button responsive on mobile",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13050",
+      "mergedAt": "2025-07-23T16:32:21Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 13008,
+      "title": "fix: adjust message input position for tablet responsiveness",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/13008",
+      "mergedAt": "2025-07-23T13:14:23Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12928,
+      "title": "Fix responsiveness for create/add button in Different Pages",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12928",
+      "mergedAt": "2025-07-23T06:39:17Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12976,
+      "title": "fix: add trim validation for required patient form fields",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12976",
+      "mergedAt": "2025-07-21T08:05:06Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12914,
+      "title": "fix: make Create New button responsive on mobile",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12914",
+      "mergedAt": "2025-07-18T11:49:47Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12604,
+      "title": "feat: make URLs clickable in patient address fields",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12604",
+      "mergedAt": "2025-07-18T07:05:04Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12678,
+      "title": "fix: Trigger expiration date validation on manufacture date change",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12678",
+      "mergedAt": "2025-06-26T13:05:00Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12572,
+      "title": "feat: add clear action buttons to encounter listing page",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12572",
+      "mergedAt": "2025-06-16T13:43:58Z",
+      "backport": false
+    },
+    {
+      "repo": "ohcnetwork/care_fe",
+      "number": 12427,
+      "title": "fix: Disable comment button based in ResourceCommentSection",
+      "url": "https://github.com/ohcnetwork/care_fe/pull/12427",
+      "mergedAt": "2025-06-04T09:09:49Z",
+      "backport": false
+    }
+  ],
+  "fetchedAt": "2026-12-05T08:37:28.199Z"
+}

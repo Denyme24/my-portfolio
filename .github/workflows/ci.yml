@@ -1,4 +1,4 @@
-name: CI/CD Pipeline
+name: CI
 
 on:
   push:
@@ -9,9 +9,13 @@ on:
       - main
 
 jobs:
-  quality-checks:
-    name: Code Quality Checks
+  quality:
+    name: Lint, types, build, e2e, Lighthouse
     runs-on: ubuntu-latest
+    env:
+      # Raises the GitHub API rate limit for the open-source table. The build
+      # falls back to the committed snapshot if the API is unavailable.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Checkout code
@@ -26,15 +30,31 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check code formatting
+      - name: Check formatting
         run: npm run format:check
 
-      - name: Run linter
+      - name: Lint
         run: npm run lint
 
-      - name: Build application
-        run: npm run build
-        env:
-          NODE_ENV: production
-          EMAIL_USER: ${{ secrets.EMAIL_USER }}
-          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      # Builds the production bundle and runs the tests against it.
+      - name: End-to-end tests
+        run: npm run test:e2e
+
+      - name: Lighthouse budget
+        run: npx --yes @lhci/cli@0.15.x autorun
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            .lighthouseci
+            test-results
+          if-no-files-found: ignore

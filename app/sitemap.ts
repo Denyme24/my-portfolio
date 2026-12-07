@@ -1,39 +1,31 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+
+import { caseStudies } from '@/content/projects';
+import { site } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://namanraj.tech';
   const lastModified = new Date();
+  const pages = [
+    '',
+    '/work',
+    '/open-source',
+    '/writing',
+    '/resume',
+    '/contact',
+  ];
 
   return [
-    {
-      url: baseUrl,
+    ...pages.map((path) => ({
+      url: `${site.url}${path}`,
       lastModified,
-      changeFrequency: 'monthly',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/projects`,
+      changeFrequency: 'monthly' as const,
+      priority: path === '' ? 1 : 0.8,
+    })),
+    ...caseStudies.map((study) => ({
+      url: `${site.url}/work/${study.slug}`,
       lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/achievements`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/experience`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified,
-      changeFrequency: 'yearly',
-      priority: 0.5,
-    },
+      changeFrequency: 'yearly' as const,
+      priority: 0.7,
+    })),
   ];
 }

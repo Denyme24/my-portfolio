@@ -1,19 +1,17 @@
 import type { NextConfig } from 'next';
-import dotenv from 'dotenv';
-
-// Load environment variables from .env file
-dotenv.config();
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
+  // Routes from the previous version of the site.
+  async redirects() {
+    return [
+      { source: '/projects', destination: '/work', permanent: true },
+      { source: '/experience', destination: '/#experience', permanent: true },
       {
-        protocol: 'https',
-        hostname: 'hebbkx1anhila5yf.public.blob.vercel-storage.com',
-        port: '',
-        pathname: '/**',
+        source: '/achievements',
+        destination: '/#recognition',
+        permanent: true,
       },
-    ],
+    ];
   },
 };
 
