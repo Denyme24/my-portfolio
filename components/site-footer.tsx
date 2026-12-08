@@ -1,6 +1,5 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
 
-import { Logo } from '@/components/logo';
 import { Squiggle } from '@/components/sketch/doodles';
 import { Sketch } from '@/components/sketch/sketch';
 import { profile } from '@/content/profile';
@@ -11,10 +10,7 @@ export function SiteFooter() {
       <Sketch shape="top" color="rgb(var(--fg) / 0.4)" />
       <div className="container-page flex flex-col gap-6 pb-10 pt-10 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="flex items-center gap-2.5 font-hand text-base font-bold">
-            <Logo className="h-6 w-6" />
-            naman
-          </p>
+          <p className="font-hand text-base font-bold">naman</p>
           <p className="mt-1 flex items-center gap-3 font-script text-xl text-muted">
             {profile.role}
             <Squiggle className="text-sun/70" />

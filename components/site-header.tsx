@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { Menu, Pencil, Search, X } from 'lucide-react';
 
 import { toggleDoodle } from '@/components/doodle';
-import { Logo } from '@/components/logo';
 import { Sketch } from '@/components/sketch/sketch';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -37,9 +36,8 @@ export function SiteHeader() {
       <div className="container-page flex h-14 items-center justify-between gap-4">
         <Link
           href="/"
-          className="wiggle flex items-center gap-2.5 font-hand text-[1.05rem] font-bold"
+          className="wiggle flex items-center font-hand text-[1.05rem] font-bold"
         >
-          <Logo className="h-7 w-7" />
           naman
         </Link>
 
